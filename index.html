@@ -11,7 +11,7 @@
   <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <script>
     /* ── Tailwind config ── */
@@ -19,23 +19,33 @@
       theme: {
         extend: {
           colors: {
-            charcoal:  '#1C1C1E',
+            charcoal:  '#111111',        /* READABILITY: deepened from #1C1C1E for higher contrast */
             offwhite:  '#F7F7F5',
             silver:    '#E8E8E6',
-            mist:      '#AEAEAD',
-            gold:      '#B59A6A',       /* muted-gold accent */
+            mist:      '#6B6B6B',        /* READABILITY: darkened muted tone for better legibility */
+            gold:      '#B59A6A',
             goldLight: '#CDB98A',
           },
           fontFamily: {
             display: ['"Cormorant Garamond"', 'serif'],
             body:    ['"DM Sans"', 'sans-serif'],
           },
+          fontSize: {
+            /* READABILITY: body text base raised to 1.125rem (text-lg) */
+            'body-base': ['1.125rem', { lineHeight: '1.8' }],
+          },
           letterSpacing: {
             widest2: '0.25em',
           },
+          lineHeight: {
+            /* READABILITY: generous heading line-height */
+            'heading': '1.12',
+          },
           boxShadow: {
-            luxury: '0 8px 40px -8px rgba(0,0,0,0.12)',
-            card:   '0 2px 20px -4px rgba(0,0,0,0.07)',
+            /* READABILITY: consistent card lift shadows */
+            luxury:  '0 4px 24px -4px rgba(0,0,0,0.10), 0 1px 4px -1px rgba(0,0,0,0.06)',
+            card:    '0 2px 16px -3px rgba(0,0,0,0.09), 0 1px 3px -1px rgba(0,0,0,0.05)',
+            btn:     '0 2px 10px -2px rgba(0,0,0,0.18)',
           },
           transitionTimingFunction: {
             silk: 'cubic-bezier(0.25,0.1,0.25,1)',
@@ -53,9 +63,11 @@
 
     body {
       background-color: #F7F7F5;
-      color: #1C1C1E;
+      color: #111111;                   /* READABILITY: deep charcoal, near-black for max contrast */
       font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
+      font-size: 1.125rem;              /* READABILITY: 18px body base — text-lg equivalent */
+      font-weight: 400;                 /* READABILITY: raised from 300 — light weight hurt legibility */
+      line-height: 1.75;               /* READABILITY: generous baseline line-height */
       -webkit-font-smoothing: antialiased;
     }
 
@@ -63,7 +75,7 @@
     ::selection { background: #B59A6A; color: #fff; }
 
     /* ── Hairline divider ── */
-    .hairline { border-color: rgba(28,28,30,0.1); }
+    .hairline { border-color: rgba(17,17,17,0.12); }
 
     /* ── Nav link underline animation ── */
     .nav-link {
@@ -81,45 +93,50 @@
     .nav-link:hover::after { width: 100%; }
 
     /* ── Hero headline ── */
+    /* READABILITY: line-height bumped from 1.08 → 1.12 so tall characters breathe */
     .hero-headline {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 300;
-      line-height: 1.08;
+      line-height: 1.12;
       letter-spacing: -0.02em;
     }
 
     /* ── Gold pill badge ── */
     .badge {
       display: inline-block;
-      padding: 2px 10px;
+      padding: 3px 12px;
       border: 1px solid #B59A6A;
       color: #B59A6A;
-      font-size: 0.625rem;
-      letter-spacing: 0.22em;
+      font-size: 0.6875rem;            /* slightly larger than before for readability */
+      letter-spacing: 0.20em;
       text-transform: uppercase;
       border-radius: 100px;
+      font-weight: 500;
     }
 
-    /* ── Package card ── */
+    /* ── Package card
+         READABILITY: all cards now carry a consistent base shadow so they
+         clearly lift off the page without a hover event ── */
     .pkg-card {
       background: #fff;
-      border: 1px solid rgba(28,28,30,0.08);
-      border-radius: 2px;
-      padding: 2.5rem 2rem;
+      border: 1px solid rgba(17,17,17,0.08);
+      border-radius: 3px;
+      padding: 2.75rem 2.25rem;        /* READABILITY: slightly more internal breathing room */
+      box-shadow: 0 2px 16px -3px rgba(0,0,0,0.09), 0 1px 3px -1px rgba(0,0,0,0.05);  /* always-on lift */
       transition: transform 0.35s cubic-bezier(0.25,0.1,0.25,1),
                   box-shadow 0.35s cubic-bezier(0.25,0.1,0.25,1);
     }
     .pkg-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 48px -10px rgba(0,0,0,0.13);
+      transform: translateY(-7px);
+      box-shadow: 0 20px 50px -12px rgba(0,0,0,0.15), 0 4px 8px -2px rgba(0,0,0,0.06);
     }
     .pkg-card.recommended {
       border: 1.5px solid #B59A6A;
-      box-shadow: 0 8px 40px -8px rgba(181,154,106,0.18);
+      box-shadow: 0 6px 32px -6px rgba(181,154,106,0.22), 0 2px 8px -2px rgba(181,154,106,0.10);
     }
     .pkg-card.recommended:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 56px -10px rgba(181,154,106,0.28);
+      transform: translateY(-9px);
+      box-shadow: 0 24px 60px -12px rgba(181,154,106,0.30), 0 6px 12px -3px rgba(181,154,106,0.12);
     }
 
     /* ── Portfolio thumbnail ── */
@@ -128,24 +145,27 @@
       background: #E8E8E6;
       overflow: hidden;
       position: relative;
-      border-radius: 2px;
+      border-radius: 3px;
+      /* READABILITY: always-on shadow so thumb boundaries are clear */
+      box-shadow: 0 2px 14px -4px rgba(0,0,0,0.10);
     }
     .thumb::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(28,28,30,0);
+      background: rgba(17,17,17,0);
       transition: background 0.35s ease;
     }
-    .thumb:hover::after { background: rgba(28,28,30,0.08); }
+    .thumb:hover::after { background: rgba(17,17,17,0.07); }
     .thumb-label {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      padding: 1.25rem 1rem 0.875rem;
-      background: linear-gradient(to top, rgba(28,28,30,0.55) 0%, transparent 100%);
+      padding: 1.5rem 1.125rem 1rem;
+      background: linear-gradient(to top, rgba(17,17,17,0.60) 0%, transparent 100%);
       color: #fff;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
+      font-size: 0.8125rem;            /* READABILITY: slightly larger thumb label */
+      font-weight: 500;
+      letter-spacing: 0.10em;
       text-transform: uppercase;
       opacity: 0;
       transform: translateY(4px);
@@ -167,77 +187,96 @@
       );
     }
 
-    /* ── CTA button ── */
+    /* ── CTA buttons
+         READABILITY: consistent drop shadow so buttons float above the page ── */
     .btn-primary {
       display: inline-flex; align-items: center; gap: 8px;
-      background: #1C1C1E;
+      background: #111111;
       color: #fff;
-      padding: 0.875rem 2.25rem;
+      padding: 1rem 2.5rem;            /* READABILITY: taller tap target */
       font-size: 0.75rem;
+      font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      border-radius: 2px;
-      transition: background 0.3s ease, transform 0.3s ease;
+      border-radius: 3px;
+      box-shadow: 0 2px 10px -2px rgba(0,0,0,0.22);  /* always-on lift */
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
       cursor: pointer;
       border: none;
+      text-decoration: none;
     }
-    .btn-primary:hover { background: #B59A6A; transform: translateY(-2px); }
+    .btn-primary:hover {
+      background: #B59A6A;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px -4px rgba(181,154,106,0.40);
+    }
 
     .btn-outline {
       display: inline-flex; align-items: center; gap: 8px;
       background: transparent;
-      color: #1C1C1E;
-      padding: 0.8rem 2rem;
+      color: #111111;
+      padding: 0.9375rem 2.25rem;      /* READABILITY: taller tap target */
       font-size: 0.75rem;
+      font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      border: 1px solid rgba(28,28,30,0.3);
-      border-radius: 2px;
-      transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      border: 1.5px solid rgba(17,17,17,0.35);  /* slightly heavier border = clearer edge */
+      border-radius: 3px;
+      box-shadow: 0 1px 6px -2px rgba(0,0,0,0.08);  /* subtle always-on lift */
+      transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
       cursor: pointer;
+      text-decoration: none;
     }
     .btn-outline:hover {
       border-color: #B59A6A;
       color: #B59A6A;
       transform: translateY(-2px);
+      box-shadow: 0 4px 16px -4px rgba(181,154,106,0.25);
     }
 
     /* ── Nav CTA ── */
     .nav-cta {
-      padding: 0.5rem 1.375rem;
-      font-size: 0.7rem;
+      padding: 0.5625rem 1.5rem;
+      font-size: 0.6875rem;
+      font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      border: 1px solid #1C1C1E;
-      border-radius: 2px;
-      color: #1C1C1E;
+      border: 1.5px solid #111111;
+      border-radius: 3px;
+      color: #111111;
       background: transparent;
       cursor: pointer;
       transition: background 0.3s ease, color 0.3s ease;
       text-decoration: none;
     }
-    .nav-cta:hover { background: #1C1C1E; color: #fff; }
+    .nav-cta:hover { background: #111111; color: #fff; }
 
     /* ── Form inputs ── */
     .form-input {
       width: 100%;
       background: #fff;
-      border: 1px solid rgba(28,28,30,0.14);
-      border-radius: 2px;
-      padding: 0.875rem 1rem;
+      border: 1.5px solid rgba(17,17,17,0.16);  /* heavier border for clear input boundaries */
+      border-radius: 3px;
+      padding: 1rem 1.125rem;          /* READABILITY: more breathing room inside fields */
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.875rem;
-      color: #1C1C1E;
+      font-size: 1rem;                 /* READABILITY: raised from 0.875rem */
+      color: #111111;
       outline: none;
-      transition: border-color 0.25s ease;
+      box-shadow: 0 1px 4px -2px rgba(0,0,0,0.06);  /* subtle depth */
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .form-input::placeholder { color: #AEAEAD; }
-    .form-input:focus { border-color: #B59A6A; }
+    .form-input::placeholder { color: #9CA3AF; }
+    .form-input:focus {
+      border-color: #B59A6A;
+      box-shadow: 0 0 0 3px rgba(181,154,106,0.12);
+    }
 
-    /* ── Section label ── */
+    /* ── Section eyebrow label ── */
+    /* READABILITY: bumped from 0.625rem → 0.6875rem and kept gold for clear hierarchy */
     .section-eyebrow {
-      font-size: 0.625rem;
-      letter-spacing: 0.26em;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: #B59A6A;
     }
@@ -254,19 +293,23 @@
 
     /* ── Sticky nav glass ── */
     .nav-glass {
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(247,247,245,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(247,247,245,0.92);
     }
 
     /* ── Gold rule ── */
     .gold-rule {
       display: block;
-      width: 36px;
-      height: 1.5px;
+      width: 40px;
+      height: 2px;                     /* slightly thicker for visibility */
       background: #B59A6A;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.375rem;
     }
+
+    /* ── Heading shared styles
+         READABILITY: all section h2/h3 share generous line-height ── */
+    h2, h3 { line-height: 1.18; }
 
     /* ── Scrollbar ── */
     ::-webkit-scrollbar { width: 4px; }
@@ -281,24 +324,25 @@
        STICKY NAVIGATION
   ════════════════════════════════════════ -->
   <header id="navbar" class="nav-glass fixed top-0 left-0 right-0 z-50 border-b hairline">
-    <div class="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 h-[68px] flex items-center justify-between">
 
       <!-- Logo -->
-      <a href="#hero" class="flex items-center gap-2 no-underline">
-        <!-- Geometric mark -->
+      <a href="#hero" class="flex items-center gap-2.5 no-underline">
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="1" y="1" width="20" height="20" stroke="#B59A6A" stroke-width="1.5"/>
           <line x1="1" y1="11" x2="21" y2="11" stroke="#B59A6A" stroke-width="1"/>
           <line x1="11" y1="1" x2="11" y2="21" stroke="#B59A6A" stroke-width="1"/>
         </svg>
-        <span class="font-display text-xl font-semibold text-charcoal tracking-tight">Flux Logic</span>
+        <!-- READABILITY: logo text slightly larger and full-charcoal for authority -->
+        <span class="font-display text-[1.375rem] font-semibold text-charcoal tracking-tight">Flux Logic</span>
       </a>
 
       <!-- Desktop nav -->
       <nav class="hidden md:flex items-center gap-10">
-        <a href="#services" class="nav-link text-xs tracking-widest uppercase text-charcoal/70 hover:text-charcoal transition-colors no-underline">Services</a>
-        <a href="#packages" class="nav-link text-xs tracking-widest uppercase text-charcoal/70 hover:text-charcoal transition-colors no-underline">Packages</a>
-        <a href="#portfolio" class="nav-link text-xs tracking-widest uppercase text-charcoal/70 hover:text-charcoal transition-colors no-underline">Portfolio</a>
+        <!-- READABILITY: nav links now text-charcoal/80 instead of /70 — more readable -->
+        <a href="#services"  class="nav-link text-[0.6875rem] tracking-widest uppercase text-charcoal/80 hover:text-charcoal transition-colors no-underline font-medium">Services</a>
+        <a href="#packages"  class="nav-link text-[0.6875rem] tracking-widest uppercase text-charcoal/80 hover:text-charcoal transition-colors no-underline font-medium">Packages</a>
+        <a href="#portfolio" class="nav-link text-[0.6875rem] tracking-widest uppercase text-charcoal/80 hover:text-charcoal transition-colors no-underline font-medium">Portfolio</a>
         <a href="#contact" class="nav-cta no-underline">Contact</a>
       </nav>
 
@@ -311,10 +355,10 @@
     </div>
 
     <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t hairline px-6 pb-6 pt-4 flex flex-col gap-5">
-      <a href="#services" class="text-xs tracking-widest uppercase text-charcoal/70 no-underline mobile-close">Services</a>
-      <a href="#packages" class="text-xs tracking-widest uppercase text-charcoal/70 no-underline mobile-close">Packages</a>
-      <a href="#portfolio" class="text-xs tracking-widest uppercase text-charcoal/70 no-underline mobile-close">Portfolio</a>
+    <div id="mobile-menu" class="hidden md:hidden border-t hairline px-6 pb-7 pt-5 flex flex-col gap-6">
+      <a href="#services"  class="text-sm tracking-widest uppercase text-charcoal/80 font-medium no-underline mobile-close">Services</a>
+      <a href="#packages"  class="text-sm tracking-widest uppercase text-charcoal/80 font-medium no-underline mobile-close">Packages</a>
+      <a href="#portfolio" class="text-sm tracking-widest uppercase text-charcoal/80 font-medium no-underline mobile-close">Portfolio</a>
       <a href="#contact" class="nav-cta self-start no-underline mobile-close">Contact</a>
     </div>
   </header>
@@ -322,21 +366,24 @@
 
   <!-- ════════════════════════════════════════
        HERO SECTION
+       READABILITY: py-32 md:py-48 — more vertical breathing room
   ════════════════════════════════════════ -->
-  <section id="hero" class="min-h-screen flex flex-col justify-center pt-16 bg-offwhite overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6 md:px-12 py-28 md:py-40 w-full">
+  <section id="hero" class="min-h-screen flex flex-col justify-center pt-[68px] bg-offwhite overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-32 md:py-48 w-full">
 
       <!-- Eyebrow -->
-      <p class="section-eyebrow mb-8 fade-up-1">Video Production & Strategy</p>
+      <p class="section-eyebrow mb-9 fade-up-1">Video Production & Strategy</p>
 
-      <!-- Headline -->
-      <h1 class="hero-headline text-5xl md:text-7xl lg:text-[88px] text-charcoal max-w-4xl fade-up-2">
+      <!-- Headline — READABILITY: leading bumped via hero-headline class (1.12) -->
+      <h1 class="hero-headline text-5xl md:text-7xl lg:text-[90px] text-charcoal max-w-4xl fade-up-2">
         Precision Editing.<br/>
         Cinematic Authority.
       </h1>
 
-      <!-- Sub-headline -->
-      <p class="mt-8 text-base md:text-lg text-charcoal/60 max-w-xl font-body font-light leading-relaxed fade-up-3">
+      <!-- Sub-headline
+           READABILITY: font-medium (500) instead of font-light — anchors the page;
+           text-charcoal/75 instead of /60 — higher contrast on offwhite -->
+      <p class="mt-9 text-lg md:text-xl text-charcoal/75 max-w-xl font-medium leading-relaxed fade-up-3">
         We scale your vision for a global stage — crafting content that commands attention, builds trust, and converts at the highest level.
       </p>
 
@@ -346,25 +393,26 @@
         <a href="#portfolio" class="btn-outline">See Our Work</a>
       </div>
 
-      <!-- Stats row -->
-      <div class="mt-24 pt-10 border-t hairline grid grid-cols-3 gap-6 max-w-lg fade-up-4">
+      <!-- Stats row
+           READABILITY: stat labels now text-charcoal/65 instead of /50 -->
+      <div class="mt-28 pt-10 border-t hairline grid grid-cols-3 gap-8 max-w-lg fade-up-4">
         <div>
-          <p class="font-display text-3xl font-light text-charcoal">12M+</p>
-          <p class="text-xs tracking-wider text-charcoal/50 uppercase mt-1">Views Generated</p>
+          <p class="font-display text-4xl font-light text-charcoal">12M+</p>
+          <p class="text-xs tracking-wider text-charcoal/65 uppercase mt-2 font-medium">Views Generated</p>
         </div>
         <div>
-          <p class="font-display text-3xl font-light text-charcoal">200+</p>
-          <p class="text-xs tracking-wider text-charcoal/50 uppercase mt-1">Clients Served</p>
+          <p class="font-display text-4xl font-light text-charcoal">200+</p>
+          <p class="text-xs tracking-wider text-charcoal/65 uppercase mt-2 font-medium">Clients Served</p>
         </div>
         <div>
-          <p class="font-display text-3xl font-light text-charcoal">98%</p>
-          <p class="text-xs tracking-wider text-charcoal/50 uppercase mt-1">Retention Rate</p>
+          <p class="font-display text-4xl font-light text-charcoal">98%</p>
+          <p class="text-xs tracking-wider text-charcoal/65 uppercase mt-2 font-medium">Retention Rate</p>
         </div>
       </div>
     </div>
 
     <!-- Decorative vertical label -->
-    <span class="hidden lg:block absolute right-12 top-1/2 -translate-y-1/2 text-[0.55rem] tracking-[0.3em] uppercase text-charcoal/25 -rotate-90 select-none">
+    <span class="hidden lg:block absolute right-12 top-1/2 -translate-y-1/2 text-[0.55rem] tracking-[0.3em] uppercase text-charcoal/30 -rotate-90 select-none">
       Scroll to explore
     </span>
   </section>
@@ -372,48 +420,60 @@
 
   <!-- ════════════════════════════════════════
        SERVICES SECTION
+       READABILITY: py-32 md:py-44 — expanded from py-28/36
   ════════════════════════════════════════ -->
-  <section id="services" class="bg-charcoal py-28 md:py-36">
+  <section id="services" class="bg-charcoal py-32 md:py-44">
     <div class="max-w-7xl mx-auto px-6 md:px-12">
 
-      <!-- Header -->
-      <div class="mb-16 md:mb-20 max-w-2xl">
+      <!-- Section header -->
+      <div class="mb-16 md:mb-22 max-w-2xl">
         <span class="gold-rule"></span>
-        <p class="section-eyebrow mb-4">What We Do</p>
-        <h2 class="font-display text-4xl md:text-5xl font-light text-white leading-tight">
+        <p class="section-eyebrow mb-5" style="color:#B59A6A;">What We Do</p>
+        <!-- READABILITY: h2 leading uses shared h2 rule (1.18) -->
+        <h2 class="font-display text-4xl md:text-5xl font-light text-white">
           Every frame, a deliberate<br/>decision.
         </h2>
-        <p class="mt-6 text-sm text-white/50 font-light leading-relaxed max-w-md">
+        <!-- READABILITY: description text raised to text-base (1rem) and opacity lifted from /50 → /65 -->
+        <p class="mt-6 text-base text-white/65 font-normal leading-relaxed max-w-md">
           From rapid-fire short-form content to flagship YouTube productions, we bring the same surgical precision to every deliverable.
         </p>
       </div>
 
-      <!-- Services grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10">
+      <!-- Services grid
+           READABILITY: gap-px replaced with gap-0.5 so the hairlines are slightly more visible -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0.5 bg-white/[0.07]">
 
         <!-- Service 1 -->
-        <div class="bg-charcoal p-10 group cursor-default">
-          <p class="text-gold text-xs tracking-widest uppercase mb-6">01</p>
-          <h3 class="font-display text-2xl font-light text-white mb-4 group-hover:text-gold transition-colors duration-300">Short-Form<br/>Mastery</h3>
-          <p class="text-sm text-white/40 font-light leading-relaxed">
+        <div class="bg-charcoal p-11 group cursor-default">
+          <p class="text-gold text-[0.6875rem] tracking-widest uppercase mb-7 font-medium">01</p>
+          <!-- READABILITY: h3 leading via shared rule; text-white → stays for contrast on dark bg -->
+          <h3 class="font-display text-[1.625rem] font-light text-white mb-5 group-hover:text-gold transition-colors duration-300">
+            Short-Form<br/>Mastery
+          </h3>
+          <!-- READABILITY: raised from text-sm/white-40 → text-base/white-70 -->
+          <p class="text-base text-white/70 font-normal leading-relaxed">
             Reels, TikToks, and Shorts engineered for maximum retention. Hook-first frameworks, precision cuts, caption overlays.
           </p>
         </div>
 
         <!-- Service 2 -->
-        <div class="bg-charcoal p-10 group cursor-default">
-          <p class="text-gold text-xs tracking-widest uppercase mb-6">02</p>
-          <h3 class="font-display text-2xl font-light text-white mb-4 group-hover:text-gold transition-colors duration-300">Long-Form<br/>Production</h3>
-          <p class="text-sm text-white/40 font-light leading-relaxed">
+        <div class="bg-charcoal p-11 group cursor-default">
+          <p class="text-gold text-[0.6875rem] tracking-widest uppercase mb-7 font-medium">02</p>
+          <h3 class="font-display text-[1.625rem] font-light text-white mb-5 group-hover:text-gold transition-colors duration-300">
+            Long-Form<br/>Production
+          </h3>
+          <p class="text-base text-white/70 font-normal leading-relaxed">
             Full-scale YouTube edits with motion graphics, colour grading, and narrative architecture that keeps viewers until the end.
           </p>
         </div>
 
         <!-- Service 3 -->
-        <div class="bg-charcoal p-10 group cursor-default">
-          <p class="text-gold text-xs tracking-widest uppercase mb-6">03</p>
-          <h3 class="font-display text-2xl font-light text-white mb-4 group-hover:text-gold transition-colors duration-300">Visual Strategy<br/>& Thumbnails</h3>
-          <p class="text-sm text-white/40 font-light leading-relaxed">
+        <div class="bg-charcoal p-11 group cursor-default">
+          <p class="text-gold text-[0.6875rem] tracking-widest uppercase mb-7 font-medium">03</p>
+          <h3 class="font-display text-[1.625rem] font-light text-white mb-5 group-hover:text-gold transition-colors duration-300">
+            Visual Strategy<br/>& Thumbnails
+          </h3>
+          <p class="text-base text-white/70 font-normal leading-relaxed">
             Click-worthy thumbnail design rooted in data — A/B-tested compositions that lift CTR across all major platforms.
           </p>
         </div>
@@ -425,149 +485,155 @@
 
   <!-- ════════════════════════════════════════
        PACKAGES SECTION
+       READABILITY: py-32 md:py-44
   ════════════════════════════════════════ -->
-  <section id="packages" class="bg-offwhite py-28 md:py-36">
+  <section id="packages" class="bg-offwhite py-32 md:py-44">
     <div class="max-w-7xl mx-auto px-6 md:px-12">
 
       <!-- Header -->
-      <div class="mb-16 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="mb-16 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div>
           <span class="gold-rule"></span>
-          <p class="section-eyebrow mb-4">Engagement Tiers</p>
-          <h2 class="font-display text-4xl md:text-5xl font-light text-charcoal leading-tight">
+          <p class="section-eyebrow mb-5">Engagement Tiers</p>
+          <h2 class="font-display text-4xl md:text-5xl font-light text-charcoal">
             Choose your<br/>trajectory.
           </h2>
         </div>
-        <p class="text-sm text-charcoal/50 font-light max-w-xs leading-relaxed">
+        <!-- READABILITY: raised from text-sm/50 → text-base/65 -->
+        <p class="text-base text-charcoal/65 font-normal max-w-xs leading-relaxed">
           All packages include a dedicated editor, revision rounds, and a 5-day delivery window.
         </p>
       </div>
 
       <!-- Package cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 items-start">
 
-        <!-- Starter -->
+        <!-- ── Starter ── -->
         <div class="pkg-card">
-          <span class="badge mb-6">Starter</span>
-          <p class="font-display text-5xl font-light text-charcoal mt-4">02</p>
-          <p class="text-xs tracking-widest text-charcoal/40 uppercase mb-8">Short-Form Videos</p>
+          <span class="badge mb-7">Starter</span>
+          <p class="font-display text-5xl font-light text-charcoal mt-5">02</p>
+          <!-- READABILITY: sub-label raised from text-xs/40 → text-[0.75rem]/60 -->
+          <p class="text-[0.75rem] tracking-widest text-charcoal/60 uppercase mb-9 font-medium">Short-Form Videos</p>
 
-          <ul class="space-y-4 mb-10 border-t hairline pt-8">
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <ul class="space-y-[1.125rem] mb-10 border-t hairline pt-8">
+            <!-- READABILITY: list items raised from text-sm/70 → text-base/80 -->
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               2 Short-form videos (Reels / Shorts / TikTok)
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               1 Custom thumbnail design
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               2 revision rounds
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/40">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 4l6 6M10 4l-6 6" stroke="#AEAEAD" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <!-- Not-included items: text-charcoal/40 → /50 for accessibility -->
+            <li class="flex items-start gap-3 text-base text-charcoal/45">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 4l6 6M10 4l-6 6" stroke="#AEAEAD" stroke-width="1.2" stroke-linecap="round"/></svg>
               Repurpose clips
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/40">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 4l6 6M10 4l-6 6" stroke="#AEAEAD" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/45">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 4l6 6M10 4l-6 6" stroke="#AEAEAD" stroke-width="1.2" stroke-linecap="round"/></svg>
               Long-form YouTube edits
             </li>
           </ul>
 
-          <div class="border-t hairline pt-6">
-            <p class="text-xs tracking-wider text-charcoal/40 uppercase mb-1">Starting at</p>
-            <p class="font-display text-3xl font-light text-charcoal">$— / mo</p>
+          <div class="border-t hairline pt-7">
+            <p class="text-[0.6875rem] tracking-wider text-charcoal/50 uppercase mb-1.5 font-medium">Starting at</p>
+            <p class="font-display text-4xl font-light text-charcoal">$— / mo</p>
           </div>
 
-          <a href="#contact" class="btn-outline mt-8 w-full justify-center no-underline">Get Started</a>
+          <a href="#contact" class="btn-outline mt-9 w-full justify-center no-underline">Get Started</a>
         </div>
 
-        <!-- Growth -->
+        <!-- ── Growth ── -->
         <div class="pkg-card">
-          <span class="badge mb-6">Growth</span>
-          <p class="font-display text-5xl font-light text-charcoal mt-4">10</p>
-          <p class="text-xs tracking-widest text-charcoal/40 uppercase mb-8">Short-Form Videos</p>
+          <span class="badge mb-7">Growth</span>
+          <p class="font-display text-5xl font-light text-charcoal mt-5">10</p>
+          <p class="text-[0.75rem] tracking-widest text-charcoal/60 uppercase mb-9 font-medium">Short-Form Videos</p>
 
-          <ul class="space-y-4 mb-10 border-t hairline pt-8">
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <ul class="space-y-[1.125rem] mb-10 border-t hairline pt-8">
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               10 Short-form videos (Reels / Shorts / TikTok)
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               5 Custom thumbnail designs
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               3 revision rounds
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               Caption & hook copy
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/40">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 4l6 6M10 4l-6 6" stroke="#AEAEAD" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/45">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 4l6 6M10 4l-6 6" stroke="#AEAEAD" stroke-width="1.2" stroke-linecap="round"/></svg>
               Long-form YouTube edits
             </li>
           </ul>
 
-          <div class="border-t hairline pt-6">
-            <p class="text-xs tracking-wider text-charcoal/40 uppercase mb-1">Starting at</p>
-            <p class="font-display text-3xl font-light text-charcoal">$— / mo</p>
+          <div class="border-t hairline pt-7">
+            <p class="text-[0.6875rem] tracking-wider text-charcoal/50 uppercase mb-1.5 font-medium">Starting at</p>
+            <p class="font-display text-4xl font-light text-charcoal">$— / mo</p>
           </div>
 
-          <a href="#contact" class="btn-outline mt-8 w-full justify-center no-underline">Get Started</a>
+          <a href="#contact" class="btn-outline mt-9 w-full justify-center no-underline">Get Started</a>
         </div>
 
-        <!-- Authority — RECOMMENDED -->
+        <!-- ── Authority — RECOMMENDED ── -->
         <div class="pkg-card recommended relative">
-          <!-- Recommended ribbon -->
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2">
-            <span class="bg-gold text-white text-[0.6rem] tracking-widest uppercase px-4 py-1 rounded-full whitespace-nowrap shadow-md">
+          <!-- Recommended pill -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+            <span class="bg-gold text-white text-[0.625rem] tracking-widest uppercase px-4 py-1 rounded-full whitespace-nowrap shadow-md font-medium">
               Recommended
             </span>
           </div>
 
-          <span class="badge mb-6" style="border-color:#B59A6A;color:#B59A6A;">Authority</span>
-          <p class="font-display text-5xl font-light text-charcoal mt-4">04</p>
-          <p class="text-xs tracking-widest text-charcoal/40 uppercase mb-8">Long-Form YouTube Edits</p>
+          <span class="badge mb-7" style="border-color:#B59A6A;color:#B59A6A;">Authority</span>
+          <p class="font-display text-5xl font-light text-charcoal mt-5">04</p>
+          <p class="text-[0.75rem] tracking-widest text-charcoal/60 uppercase mb-9 font-medium">Long-Form YouTube Edits</p>
 
-          <ul class="space-y-4 mb-10 border-t pt-8" style="border-color:rgba(181,154,106,0.2)">
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <ul class="space-y-[1.125rem] mb-10 border-t pt-8" style="border-color:rgba(181,154,106,0.22)">
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               4 Full-length YouTube edits
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               12 Repurpose clips from each video
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               Motion graphics & colour grading
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               Dedicated strategy call monthly
             </li>
-            <li class="flex items-start gap-3 text-sm text-charcoal/70">
-              <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <li class="flex items-start gap-3 text-base text-charcoal/80">
+              <svg class="mt-1 shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#B59A6A" stroke-width="1.5" stroke-linecap="round"/></svg>
               Unlimited revision rounds
             </li>
           </ul>
 
-          <div class="border-t pt-6" style="border-color:rgba(181,154,106,0.2)">
-            <p class="text-xs tracking-wider text-charcoal/40 uppercase mb-1">Starting at</p>
-            <p class="font-display text-3xl font-light text-charcoal">$— / mo</p>
+          <div class="border-t pt-7" style="border-color:rgba(181,154,106,0.22)">
+            <p class="text-[0.6875rem] tracking-wider text-charcoal/50 uppercase mb-1.5 font-medium">Starting at</p>
+            <p class="font-display text-4xl font-light text-charcoal">$— / mo</p>
           </div>
 
-          <a href="#contact" class="btn-primary mt-8 w-full justify-center no-underline">Apply Now</a>
+          <a href="#contact" class="btn-primary mt-9 w-full justify-center no-underline">Apply Now</a>
         </div>
 
       </div>
 
       <!-- Disclaimer -->
-      <p class="mt-10 text-xs text-charcoal/35 text-center tracking-wide">
+      <!-- READABILITY: raised from text-xs/35 → text-sm/50 -->
+      <p class="mt-12 text-sm text-charcoal/50 text-center tracking-wide">
         Custom scopes available — <a href="#contact" class="text-gold underline-offset-2 hover:underline">schedule a discovery call</a> to discuss.
       </p>
     </div>
@@ -576,102 +642,104 @@
 
   <!-- ════════════════════════════════════════
        PORTFOLIO SECTION
+       READABILITY: py-32 md:py-44
   ════════════════════════════════════════ -->
-  <section id="portfolio" class="bg-white py-28 md:py-36">
+  <section id="portfolio" class="bg-white py-32 md:py-44">
     <div class="max-w-7xl mx-auto px-6 md:px-12">
 
       <!-- Header -->
-      <div class="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div>
           <span class="gold-rule"></span>
-          <p class="section-eyebrow mb-4">Selected Work</p>
-          <h2 class="font-display text-4xl md:text-5xl font-light text-charcoal leading-tight">
+          <p class="section-eyebrow mb-5">Selected Work</p>
+          <h2 class="font-display text-4xl md:text-5xl font-light text-charcoal">
             Results that<br/>speak for themselves.
           </h2>
         </div>
-        <p class="text-sm text-charcoal/40 font-light max-w-xs leading-relaxed">
+        <!-- READABILITY: raised from text-sm/40 → text-base/60 -->
+        <p class="text-base text-charcoal/60 font-normal max-w-xs leading-relaxed">
           A curated selection of recent productions across industries and formats.
         </p>
       </div>
 
-      <!-- Portfolio grid (6 items) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Portfolio grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
         <!-- Item 1 — Large -->
         <div class="lg:col-span-2">
           <div class="thumb cursor-pointer">
             <div class="thumb-inner">
-              <!-- Placeholder graphic -->
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" opacity="0.3">
-                <rect x="0.5" y="0.5" width="47" height="47" stroke="#1C1C1E"/>
-                <path d="M19 14L34 24L19 34V14Z" fill="#1C1C1E"/>
+              <svg width="52" height="52" viewBox="0 0 48 48" fill="none" opacity="0.28">
+                <rect x="0.5" y="0.5" width="47" height="47" stroke="#111111"/>
+                <path d="M19 14L34 24L19 34V14Z" fill="#111111"/>
               </svg>
             </div>
             <div class="thumb-label">Brand Campaign — Long-form</div>
           </div>
-          <p class="mt-3 text-xs text-charcoal/40 tracking-widest uppercase">SaaS Brand / YouTube Series</p>
+          <!-- READABILITY: caption raised from text-xs/40 → text-xs/55 + font-medium -->
+          <p class="mt-3.5 text-xs text-charcoal/55 tracking-widest uppercase font-medium">SaaS Brand / YouTube Series</p>
         </div>
 
         <!-- Item 2 -->
         <div>
           <div class="thumb cursor-pointer">
             <div class="thumb-inner">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" opacity="0.3">
-                <rect x="0.5" y="0.5" width="47" height="47" stroke="#1C1C1E"/>
-                <path d="M19 14L34 24L19 34V14Z" fill="#1C1C1E"/>
+              <svg width="52" height="52" viewBox="0 0 48 48" fill="none" opacity="0.28">
+                <rect x="0.5" y="0.5" width="47" height="47" stroke="#111111"/>
+                <path d="M19 14L34 24L19 34V14Z" fill="#111111"/>
               </svg>
             </div>
             <div class="thumb-label">Founder Series — Reels</div>
           </div>
-          <p class="mt-3 text-xs text-charcoal/40 tracking-widest uppercase">Personal Brand / Short-form</p>
+          <p class="mt-3.5 text-xs text-charcoal/55 tracking-widest uppercase font-medium">Personal Brand / Short-form</p>
         </div>
 
         <!-- Item 3 -->
         <div>
           <div class="thumb cursor-pointer">
             <div class="thumb-inner">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" opacity="0.3">
-                <rect x="0.5" y="0.5" width="47" height="47" stroke="#1C1C1E"/>
-                <path d="M19 14L34 24L19 34V14Z" fill="#1C1C1E"/>
+              <svg width="52" height="52" viewBox="0 0 48 48" fill="none" opacity="0.28">
+                <rect x="0.5" y="0.5" width="47" height="47" stroke="#111111"/>
+                <path d="M19 14L34 24L19 34V14Z" fill="#111111"/>
               </svg>
             </div>
             <div class="thumb-label">Product Launch — TikTok</div>
           </div>
-          <p class="mt-3 text-xs text-charcoal/40 tracking-widest uppercase">E-commerce / Viral Campaign</p>
+          <p class="mt-3.5 text-xs text-charcoal/55 tracking-widest uppercase font-medium">E-commerce / Viral Campaign</p>
         </div>
 
         <!-- Item 4 -->
         <div>
           <div class="thumb cursor-pointer">
             <div class="thumb-inner">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" opacity="0.3">
-                <rect x="0.5" y="0.5" width="47" height="47" stroke="#1C1C1E"/>
-                <path d="M19 14L34 24L19 34V14Z" fill="#1C1C1E"/>
+              <svg width="52" height="52" viewBox="0 0 48 48" fill="none" opacity="0.28">
+                <rect x="0.5" y="0.5" width="47" height="47" stroke="#111111"/>
+                <path d="M19 14L34 24L19 34V14Z" fill="#111111"/>
               </svg>
             </div>
             <div class="thumb-label">Thought Leadership — YouTube</div>
           </div>
-          <p class="mt-3 text-xs text-charcoal/40 tracking-widest uppercase">Finance Creator / Long-form</p>
+          <p class="mt-3.5 text-xs text-charcoal/55 tracking-widest uppercase font-medium">Finance Creator / Long-form</p>
         </div>
 
         <!-- Item 5 — Large -->
         <div class="lg:col-span-2">
           <div class="thumb cursor-pointer">
             <div class="thumb-inner">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" opacity="0.3">
-                <rect x="0.5" y="0.5" width="47" height="47" stroke="#1C1C1E"/>
-                <path d="M19 14L34 24L19 34V14Z" fill="#1C1C1E"/>
+              <svg width="52" height="52" viewBox="0 0 48 48" fill="none" opacity="0.28">
+                <rect x="0.5" y="0.5" width="47" height="47" stroke="#111111"/>
+                <path d="M19 14L34 24L19 34V14Z" fill="#111111"/>
               </svg>
             </div>
             <div class="thumb-label">Lifestyle Repurpose Campaign</div>
           </div>
-          <p class="mt-3 text-xs text-charcoal/40 tracking-widest uppercase">Wellness Brand / Multi-platform</p>
+          <p class="mt-3.5 text-xs text-charcoal/55 tracking-widest uppercase font-medium">Wellness Brand / Multi-platform</p>
         </div>
 
       </div>
 
       <!-- CTA -->
-      <div class="mt-14 text-center">
+      <div class="mt-16 text-center">
         <a href="#contact" class="btn-outline no-underline">
           Request Full Portfolio
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -684,26 +752,27 @@
   <!-- ════════════════════════════════════════
        TRUST / MARQUEE STRIP
   ════════════════════════════════════════ -->
-  <div class="bg-offwhite border-y hairline py-8 overflow-hidden select-none">
+  <div class="bg-offwhite border-y hairline py-9 overflow-hidden select-none">
     <div class="flex items-center gap-16 whitespace-nowrap animate-marquee">
-      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/25">Precision</span>
-      <span class="text-gold text-lg">·</span>
-      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/25">Cinematic Authority</span>
-      <span class="text-gold text-lg">·</span>
-      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/25">Global Scale</span>
-      <span class="text-gold text-lg">·</span>
-      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/25">Strategic Vision</span>
-      <span class="text-gold text-lg">·</span>
-      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/25">Premium Production</span>
-      <span class="text-gold text-lg">·</span>
-      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/25">Precision</span>
-      <span class="text-gold text-lg">·</span>
-      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/25">Cinematic Authority</span>
-      <span class="text-gold text-lg">·</span>
-      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/25">Global Scale</span>
-      <span class="text-gold text-lg">·</span>
-      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/25">Strategic Vision</span>
-      <span class="text-gold text-lg">·</span>
+      <!-- READABILITY: opacity raised from /25 → /40 for legibility -->
+      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/40 font-medium">Precision</span>
+      <span class="text-gold text-xl">·</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/40 font-medium">Cinematic Authority</span>
+      <span class="text-gold text-xl">·</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/40 font-medium">Global Scale</span>
+      <span class="text-gold text-xl">·</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/40 font-medium">Strategic Vision</span>
+      <span class="text-gold text-xl">·</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/40 font-medium">Premium Production</span>
+      <span class="text-gold text-xl">·</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/40 font-medium">Precision</span>
+      <span class="text-gold text-xl">·</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/40 font-medium">Cinematic Authority</span>
+      <span class="text-gold text-xl">·</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/40 font-medium">Global Scale</span>
+      <span class="text-gold text-xl">·</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-charcoal/40 font-medium">Strategic Vision</span>
+      <span class="text-gold text-xl">·</span>
     </div>
     <style>
       @keyframes marquee {
@@ -721,67 +790,71 @@
 
   <!-- ════════════════════════════════════════
        CONTACT SECTION
+       READABILITY: py-32 md:py-44
   ════════════════════════════════════════ -->
-  <section id="contact" class="bg-offwhite py-28 md:py-36">
+  <section id="contact" class="bg-offwhite py-32 md:py-44">
     <div class="max-w-7xl mx-auto px-6 md:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-32">
 
         <!-- Left — Copy -->
         <div>
           <span class="gold-rule"></span>
-          <p class="section-eyebrow mb-4">Get in Touch</p>
-          <h2 class="font-display text-4xl md:text-5xl font-light text-charcoal leading-tight mb-8">
+          <p class="section-eyebrow mb-5">Get in Touch</p>
+          <h2 class="font-display text-4xl md:text-5xl font-light text-charcoal mb-8">
             Ready to scale<br/>your vision?
           </h2>
-          <p class="text-sm text-charcoal/55 font-light leading-relaxed max-w-sm mb-12">
+          <!-- READABILITY: raised from text-sm/55 font-light → text-lg/75 font-normal -->
+          <p class="text-lg text-charcoal/75 font-normal leading-relaxed max-w-sm mb-12">
             Tell us about your goals, platform, and current output. We'll respond within 24 hours with a tailored strategy overview.
           </p>
 
           <!-- Contact details -->
           <div class="space-y-6">
             <div class="flex items-center gap-4">
-              <div class="w-8 h-8 border hairline rounded-sm flex items-center justify-center shrink-0">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="9" rx="1" stroke="#B59A6A" stroke-width="1.1"/><path d="M1 4l6 5 6-5" stroke="#B59A6A" stroke-width="1.1" stroke-linecap="round"/></svg>
+              <div class="w-9 h-9 border hairline rounded-sm flex items-center justify-center shrink-0 shadow-card">
+                <svg width="15" height="15" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="9" rx="1" stroke="#B59A6A" stroke-width="1.1"/><path d="M1 4l6 5 6-5" stroke="#B59A6A" stroke-width="1.1" stroke-linecap="round"/></svg>
               </div>
-              <span class="text-sm text-charcoal/60">hello@fluxlogic.co</span>
+              <!-- READABILITY: contact info raised from text-sm/60 → text-base/75 -->
+              <span class="text-base text-charcoal/75 font-normal">hello@fluxlogic.co</span>
             </div>
             <div class="flex items-center gap-4">
-              <div class="w-8 h-8 border hairline rounded-sm flex items-center justify-center shrink-0">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#B59A6A" stroke-width="1.1"/><path d="M7 4v3l2 1.5" stroke="#B59A6A" stroke-width="1.1" stroke-linecap="round"/></svg>
+              <div class="w-9 h-9 border hairline rounded-sm flex items-center justify-center shrink-0 shadow-card">
+                <svg width="15" height="15" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#B59A6A" stroke-width="1.1"/><path d="M7 4v3l2 1.5" stroke="#B59A6A" stroke-width="1.1" stroke-linecap="round"/></svg>
               </div>
-              <span class="text-sm text-charcoal/60">Response within 24 hours</span>
+              <span class="text-base text-charcoal/75 font-normal">Response within 24 hours</span>
             </div>
           </div>
         </div>
 
-        <!-- Right — Form (connect to Formspree by replacing action URL) -->
+        <!-- Right — Form (replace YOUR_FORM_ID with your Formspree ID) -->
         <div>
           <form
             action="https://formspree.io/f/YOUR_FORM_ID"
             method="POST"
-            class="space-y-5"
+            class="space-y-6"
           >
             <!-- Name + Company -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label class="block text-xs tracking-widest uppercase text-charcoal/40 mb-2">Full Name</label>
+                <!-- READABILITY: labels raised from text-xs/40 → text-[0.6875rem]/60 + font-medium -->
+                <label class="block text-[0.6875rem] tracking-widest uppercase text-charcoal/60 mb-2.5 font-medium">Full Name</label>
                 <input type="text" name="name" placeholder="Alex Johnson" required class="form-input" />
               </div>
               <div>
-                <label class="block text-xs tracking-widest uppercase text-charcoal/40 mb-2">Company</label>
+                <label class="block text-[0.6875rem] tracking-widest uppercase text-charcoal/60 mb-2.5 font-medium">Company</label>
                 <input type="text" name="company" placeholder="Your Brand" class="form-input" />
               </div>
             </div>
 
             <!-- Email -->
             <div>
-              <label class="block text-xs tracking-widest uppercase text-charcoal/40 mb-2">Email Address</label>
+              <label class="block text-[0.6875rem] tracking-widest uppercase text-charcoal/60 mb-2.5 font-medium">Email Address</label>
               <input type="email" name="email" placeholder="hello@yourbrand.com" required class="form-input" />
             </div>
 
             <!-- Package interest -->
             <div>
-              <label class="block text-xs tracking-widest uppercase text-charcoal/40 mb-2">Package Interest</label>
+              <label class="block text-[0.6875rem] tracking-widest uppercase text-charcoal/60 mb-2.5 font-medium">Package Interest</label>
               <select name="package" class="form-input appearance-none cursor-pointer">
                 <option value="" disabled selected>Select a tier...</option>
                 <option value="starter">Starter</option>
@@ -793,12 +866,12 @@
 
             <!-- Message -->
             <div>
-              <label class="block text-xs tracking-widest uppercase text-charcoal/40 mb-2">Project Brief</label>
+              <label class="block text-[0.6875rem] tracking-widest uppercase text-charcoal/60 mb-2.5 font-medium">Project Brief</label>
               <textarea name="message" rows="5" placeholder="Tell us about your current content volume, goals, and platform focus..." required class="form-input resize-none"></textarea>
             </div>
 
-            <!-- Privacy note -->
-            <p class="text-xs text-charcoal/30">
+            <!-- Privacy note — READABILITY: raised from text-xs/30 → text-sm/50 -->
+            <p class="text-sm text-charcoal/50">
               By submitting you agree to our <a href="#" class="text-gold hover:underline underline-offset-2">Privacy Policy</a>.
             </p>
 
@@ -819,54 +892,51 @@
        FOOTER
   ════════════════════════════════════════ -->
   <footer class="bg-charcoal border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-6 md:px-12 py-14">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-16">
 
       <!-- Top row -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12 border-b border-white/10">
 
         <!-- Brand -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2.5">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
             <rect x="1" y="1" width="20" height="20" stroke="#B59A6A" stroke-width="1.5"/>
             <line x1="1" y1="11" x2="21" y2="11" stroke="#B59A6A" stroke-width="1"/>
             <line x1="11" y1="1" x2="11" y2="21" stroke="#B59A6A" stroke-width="1"/>
           </svg>
-          <span class="font-display text-xl font-semibold text-white tracking-tight">Flux Logic</span>
+          <span class="font-display text-[1.375rem] font-semibold text-white tracking-tight">Flux Logic</span>
         </div>
 
-        <!-- Nav links -->
+        <!-- Footer nav — READABILITY: raised from white/40 → white/55 -->
         <nav class="flex flex-wrap gap-8">
-          <a href="#services" class="text-xs tracking-widest uppercase text-white/40 hover:text-gold transition-colors no-underline">Services</a>
-          <a href="#packages" class="text-xs tracking-widest uppercase text-white/40 hover:text-gold transition-colors no-underline">Packages</a>
-          <a href="#portfolio" class="text-xs tracking-widest uppercase text-white/40 hover:text-gold transition-colors no-underline">Portfolio</a>
-          <a href="#contact" class="text-xs tracking-widest uppercase text-white/40 hover:text-gold transition-colors no-underline">Contact</a>
+          <a href="#services"  class="text-[0.6875rem] tracking-widest uppercase text-white/55 hover:text-gold transition-colors no-underline font-medium">Services</a>
+          <a href="#packages"  class="text-[0.6875rem] tracking-widest uppercase text-white/55 hover:text-gold transition-colors no-underline font-medium">Packages</a>
+          <a href="#portfolio" class="text-[0.6875rem] tracking-widest uppercase text-white/55 hover:text-gold transition-colors no-underline font-medium">Portfolio</a>
+          <a href="#contact"   class="text-[0.6875rem] tracking-widest uppercase text-white/55 hover:text-gold transition-colors no-underline font-medium">Contact</a>
         </nav>
 
-        <!-- Social -->
+        <!-- Social icons — READABILITY: raised from white/30 → white/45 -->
         <div class="flex items-center gap-5">
-          <!-- Instagram -->
-          <a href="#" aria-label="Instagram" class="text-white/30 hover:text-gold transition-colors">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" rx="3.5" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="4.5" r="0.75" fill="currentColor"/></svg>
+          <a href="#" aria-label="Instagram" class="text-white/45 hover:text-gold transition-colors">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" rx="3.5" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.2"/><circle cx="11.5" cy="4.5" r="0.75" fill="currentColor"/></svg>
           </a>
-          <!-- YouTube -->
-          <a href="#" aria-label="YouTube" class="text-white/30 hover:text-gold transition-colors">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 5.5l4 2.5-4 2.5V5.5Z" fill="currentColor"/></svg>
+          <a href="#" aria-label="YouTube" class="text-white/45 hover:text-gold transition-colors">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 5.5l4 2.5-4 2.5V5.5Z" fill="currentColor"/></svg>
           </a>
-          <!-- LinkedIn -->
-          <a href="#" aria-label="LinkedIn" class="text-white/30 hover:text-gold transition-colors">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.5v5M4 4.5v.01M7 11.5V9a2 2 0 0 1 4 0v2.5M7 6.5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <a href="#" aria-label="LinkedIn" class="text-white/45 hover:text-gold transition-colors">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.5v5M4 4.5v.01M7 11.5V9a2 2 0 0 1 4 0v2.5M7 6.5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
           </a>
         </div>
       </div>
 
-      <!-- Bottom row -->
-      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <p class="text-xs text-white/25 tracking-wide">
+      <!-- Bottom row — READABILITY: raised from white/25 → white/40 -->
+      <div class="pt-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p class="text-sm text-white/40 tracking-wide">
           © 2025 Flux Logic. All rights reserved.
         </p>
         <div class="flex gap-6">
-          <a href="#" class="text-xs text-white/25 hover:text-white/50 transition-colors no-underline">Privacy Policy</a>
-          <a href="#" class="text-xs text-white/25 hover:text-white/50 transition-colors no-underline">Terms of Service</a>
+          <a href="#" class="text-sm text-white/40 hover:text-white/65 transition-colors no-underline">Privacy Policy</a>
+          <a href="#" class="text-sm text-white/40 hover:text-white/65 transition-colors no-underline">Terms of Service</a>
         </div>
       </div>
 
@@ -879,7 +949,7 @@
   ════════════════════════════════════════ -->
   <script>
     /* ── Mobile menu toggle ── */
-    const menuBtn = document.getElementById('menu-btn');
+    const menuBtn    = document.getElementById('menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const bar1 = document.getElementById('bar1');
     const bar2 = document.getElementById('bar2');
@@ -888,30 +958,29 @@
     menuBtn.addEventListener('click', () => {
       const open = !mobileMenu.classList.contains('hidden');
       mobileMenu.classList.toggle('hidden', open);
-      // Animate bars
       bar1.style.transform = open ? '' : 'translateY(5px) rotate(45deg)';
-      bar2.style.opacity   = open ? ''  : '0';
+      bar2.style.opacity   = open ? '' : '0';
       bar3.style.transform = open ? '' : 'translateY(-5px) rotate(-45deg) translateX(-7px)';
-      bar3.style.width     = open ? ''  : '20px';
+      bar3.style.width     = open ? '' : '20px';
     });
 
     /* ── Close mobile menu on link click ── */
     document.querySelectorAll('.mobile-close').forEach(el => {
       el.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
-        bar1.style.transform = bar2.style.opacity = bar3.style.transform = bar3.style.width = '';
-        bar2.style.opacity = '';
+        bar1.style.transform = '';
+        bar2.style.opacity   = '';
+        bar3.style.transform = '';
+        bar3.style.width     = '';
       });
     });
 
     /* ── Subtle nav shadow on scroll ── */
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 20) {
-        navbar.style.boxShadow = '0 2px 24px -4px rgba(0,0,0,0.09)';
-      } else {
-        navbar.style.boxShadow = 'none';
-      }
+      navbar.style.boxShadow = window.scrollY > 20
+        ? '0 2px 28px -4px rgba(0,0,0,0.10)'
+        : 'none';
     });
   </script>
 
